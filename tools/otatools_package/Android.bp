@@ -136,7 +136,6 @@ cc_genrule {
         ":check_target_files_signatures",
         ":check_target_files_vintf",
         ":checkvintf",
-        ":chromium_trichrome_patcher",
         ":create_brick_ota",
         ":deapexer",
         ":debugfs_static",
