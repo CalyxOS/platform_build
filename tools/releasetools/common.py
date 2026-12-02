@@ -1186,7 +1186,14 @@ class PartitionBuildProps(object):
                                       self.partition.upper())
     logger.info('Parsing build props override from %s', import_path)
 
-    lines = ReadFromInputFile(self.input_file, import_path).split('\n')
+    try:
+      if not DoesInputFileContain(self.input_file, import_path):
+        logger.info('Import path %s does not exist in input file, skipping', import_path)
+        return {}
+      lines = ReadFromInputFile(self.input_file, import_path).split('\n')
+    except (KeyError, ValueError):
+      logger.info('Failed to read import path %s, skipping', import_path)
+      return {}
     d = LoadDictionaryFromLines(lines)
     return {key: val for key, val in d.items()
             if key in self.props_allow_override}
@@ -2629,7 +2636,8 @@ def SignFile(input_name, output_name, key, password, min_api_level=None,
 
   else:
     cmd = ([OPTIONS.java_path] + java_args +
-           ["-Djava.library.path=" + java_library_path,
+           ["--enable-native-access=ALL-UNNAMED",
+            "-Djava.library.path=" + java_library_path,
             "-jar", os.path.join(OPTIONS.search_path, OPTIONS.signapk_path)] +
            extra_signapk_args)
   if whole_file:

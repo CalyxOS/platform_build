@@ -415,9 +415,10 @@ def SignUncompressedApex(avbtool, apex_file, payload_key, container_key,
   # 3. Sign the APEX container with container_key.
   signed_apex = common.MakeTempFile(prefix='apex-container-', suffix='.apex')
 
-  # Specify the 4K alignment when calling SignApk.
+  # SignApk automatically aligns apex_payload.img to 16k, so '-a 4096' is no longer needed.
+  # The rest of the container defaults to 4-byte alignment.
   extra_signapk_args = OPTIONS.extra_signapk_args[:]
-  extra_signapk_args.extend(['-a', '4096', '--align-file-size'])
+  extra_signapk_args.extend(['--align-file-size'])
 
   # Specify the 4K alignment when calling apksigner.
   # apksigner alignment support (-a) is required by APEX containers, or boot fails.
