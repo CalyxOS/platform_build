@@ -175,6 +175,10 @@ endif
 # Set a actual_partition_tag (calculated in base_rules.mk) for the package.
 PACKAGES.$(LOCAL_MODULE).PARTITION := $(actual_partition_tag)
 
+ifneq ($(filter %.apk.gz,$(LOCAL_INSTALLED_MODULE_STEM)),)
+  PACKAGES.$(LOCAL_MODULE).COMPRESSED := gz
+endif
+
 ifdef LOCAL_SOONG_BUNDLE
   ALL_MODULES.$(my_register_name).BUNDLE := $(LOCAL_SOONG_BUNDLE)
 endif
